@@ -1,0 +1,23 @@
+{
+  "disable_warnings": [],
+  "entry_points": [
+    {
+      "name": "fragment_main",
+      "stage": "fragment"
+    },
+    {
+      "name": "vertex_main",
+      "stage": "vertex"
+    }
+  ],
+  "imports": [
+    "linear2srgb",
+    "alpha_blend",
+    "utils",
+    "blit_common"
+  ],
+  "module": "",
+  "path": "blit.slang",
+  "specializable_variables": {},
+  "text": ""
+}
