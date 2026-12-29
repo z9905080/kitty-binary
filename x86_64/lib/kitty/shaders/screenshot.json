@@ -2,17 +2,17 @@
   "disable_warnings": [],
   "entry_points": [
     {
-      "name": "vertex_main",
-      "stage": "vertex"
-    },
-    {
       "name": "fragment_main",
       "stage": "fragment"
+    },
+    {
+      "name": "vertex_main",
+      "stage": "vertex"
     }
   ],
   "imports": [
-    "blit_common",
-    "linear2srgb"
+    "linear2srgb",
+    "blit_common"
   ],
   "module": "",
   "path": "screenshot.slang",

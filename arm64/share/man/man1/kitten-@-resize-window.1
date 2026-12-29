@@ -1,11 +1,11 @@
-.TH "kitten-@-resize-window" "1" "Oct 01, 2026" "0.49.2" "kitten Manual"
+.TH "kitten-@-resize-window" "1" "Nov 23, 2026" "0.51.1" "kitten Manual"
 .SH Name
 kitten-@-resize-window \- Resize the specified windows
 .SH Usage
 .SY "kitten @ resize-window "
 .YS
 .SH Description
-Resize the specified windows in the current layout. Note that not all layouts can resize all windows in all directions.
+Resize the specified windows in the current layout. Note that not all layouts can resize all windows in all directions. Docked windows are resized along the axis of their dock, with a positive increment making the dock bigger, whatever its edge.
 .SH Options
 .TP
 .BI "--match, -m" 
@@ -37,10 +37,16 @@ Note that you can use the kitten @ ls command to get a list of windows.
 .BI "--increment, -i" " [=2]"
 The number of cells to change the size by, can be negative to decrease the size.
 .TP
+.BI "--fraction" " [=0]"
+Take this fraction of the remaining resize steps, rounding up. Must be between zero and one. Zero uses ordinary resizing. The increment sets the base step size.
+.TP
 .BI "--axis, -a" " [=horizontal]"
 The axis along which to resize. If horizontal, it will make the window wider or narrower by the specified increment. If vertical, it will make the window taller or shorter by the specified increment. The special value reset will reset the layout to its default configuration.
 
 Choices: horizontal, reset, vertical
+.TP
+.BI "--restore-entry-layout" " [=no]"
+With \-\-axis=reset, restore the proportions saved by the interactive resize page in Splits. When there is no such session, keep the default reset.
 .TP
 .BI "--self" " [=no]"
 Resize the window this command is run in, rather than the active window.

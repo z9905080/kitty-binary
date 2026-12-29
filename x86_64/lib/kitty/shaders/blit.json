@@ -2,19 +2,19 @@
   "disable_warnings": [],
   "entry_points": [
     {
-      "name": "vertex_main",
-      "stage": "vertex"
-    },
-    {
       "name": "fragment_main",
       "stage": "fragment"
+    },
+    {
+      "name": "vertex_main",
+      "stage": "vertex"
     }
   ],
   "imports": [
-    "blit_common",
-    "linear2srgb",
     "alpha_blend",
-    "utils"
+    "linear2srgb",
+    "utils",
+    "blit_common"
   ],
   "module": "",
   "path": "blit.slang",

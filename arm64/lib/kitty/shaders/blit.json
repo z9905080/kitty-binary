@@ -11,9 +11,9 @@
     }
   ],
   "imports": [
-    "linear2srgb",
     "alpha_blend",
     "utils",
+    "linear2srgb",
     "blit_common"
   ],
   "module": "",

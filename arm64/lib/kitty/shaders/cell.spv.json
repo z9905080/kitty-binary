@@ -253,7 +253,7 @@
                             "binding": {"kind": "uniform", "offset": 164, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "extra_cursor_fg",
+                            "name": "main_cursor_is_special",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -264,7 +264,7 @@
                             "binding": {"kind": "uniform", "offset": 168, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "extra_cursor_bg",
+                            "name": "extra_cursor_fg",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -275,7 +275,7 @@
                             "binding": {"kind": "uniform", "offset": 172, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "columns",
+                            "name": "extra_cursor_bg",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -286,7 +286,7 @@
                             "binding": {"kind": "uniform", "offset": 176, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "lines",
+                            "name": "columns",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -297,7 +297,7 @@
                             "binding": {"kind": "uniform", "offset": 180, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "sprites_xnum",
+                            "name": "lines",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -308,7 +308,7 @@
                             "binding": {"kind": "uniform", "offset": 184, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "sprites_ynum",
+                            "name": "sprites_xnum",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -319,7 +319,7 @@
                             "binding": {"kind": "uniform", "offset": 188, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "cursor_shape",
+                            "name": "sprites_ynum",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -330,7 +330,7 @@
                             "binding": {"kind": "uniform", "offset": 192, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "cell_width",
+                            "name": "cursor_shape",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -341,7 +341,7 @@
                             "binding": {"kind": "uniform", "offset": 196, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "cell_height",
+                            "name": "cell_width",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -352,7 +352,7 @@
                             "binding": {"kind": "uniform", "offset": 200, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "cursor_x1",
+                            "name": "cell_height",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -363,7 +363,7 @@
                             "binding": {"kind": "uniform", "offset": 204, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "cursor_x2",
+                            "name": "cursor_x1",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -374,7 +374,7 @@
                             "binding": {"kind": "uniform", "offset": 208, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "cursor_y1",
+                            "name": "cursor_x2",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -385,7 +385,7 @@
                             "binding": {"kind": "uniform", "offset": 212, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "cursor_y2",
+                            "name": "cursor_y1",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -396,10 +396,10 @@
                             "binding": {"kind": "uniform", "offset": 216, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "cursor_opacity",
+                            "name": "cursor_y2",
                             "type": {
                                 "kind": "scalar",
-                                "scalarType": "float32",
+                                "scalarType": "uint32",
                                 "sizes": [
                                     {"kind": "uniform", "value": 4, "alignment": 4}
                                 ]
@@ -407,7 +407,7 @@
                             "binding": {"kind": "uniform", "offset": 220, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "inactive_text_alpha",
+                            "name": "cursor_opacity",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -418,7 +418,7 @@
                             "binding": {"kind": "uniform", "offset": 224, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "fg_override_threshold",
+                            "name": "inactive_text_alpha",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -429,7 +429,7 @@
                             "binding": {"kind": "uniform", "offset": 228, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "row_offset",
+                            "name": "fg_override_threshold",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -440,7 +440,7 @@
                             "binding": {"kind": "uniform", "offset": 232, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "dim_opacity",
+                            "name": "row_offset",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -451,7 +451,7 @@
                             "binding": {"kind": "uniform", "offset": 236, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "blink_opacity",
+                            "name": "dim_opacity",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -462,10 +462,10 @@
                             "binding": {"kind": "uniform", "offset": 240, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_colors0",
+                            "name": "blink_opacity",
                             "type": {
                                 "kind": "scalar",
-                                "scalarType": "uint32",
+                                "scalarType": "float32",
                                 "sizes": [
                                     {"kind": "uniform", "value": 4, "alignment": 4}
                                 ]
@@ -473,7 +473,7 @@
                             "binding": {"kind": "uniform", "offset": 244, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_colors1",
+                            "name": "bg_colors0",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -484,7 +484,7 @@
                             "binding": {"kind": "uniform", "offset": 248, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_colors2",
+                            "name": "bg_colors1",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -495,7 +495,7 @@
                             "binding": {"kind": "uniform", "offset": 252, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_colors3",
+                            "name": "bg_colors2",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -506,7 +506,7 @@
                             "binding": {"kind": "uniform", "offset": 256, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_colors4",
+                            "name": "bg_colors3",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -517,7 +517,7 @@
                             "binding": {"kind": "uniform", "offset": 260, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_colors5",
+                            "name": "bg_colors4",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -528,7 +528,7 @@
                             "binding": {"kind": "uniform", "offset": 264, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_colors6",
+                            "name": "bg_colors5",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -539,7 +539,7 @@
                             "binding": {"kind": "uniform", "offset": 268, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_colors7",
+                            "name": "bg_colors6",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "uint32",
@@ -550,10 +550,10 @@
                             "binding": {"kind": "uniform", "offset": 272, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_opacities0",
+                            "name": "bg_colors7",
                             "type": {
                                 "kind": "scalar",
-                                "scalarType": "float32",
+                                "scalarType": "uint32",
                                 "sizes": [
                                     {"kind": "uniform", "value": 4, "alignment": 4}
                                 ]
@@ -561,7 +561,7 @@
                             "binding": {"kind": "uniform", "offset": 276, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_opacities1",
+                            "name": "bg_opacities0",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -572,7 +572,7 @@
                             "binding": {"kind": "uniform", "offset": 280, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_opacities2",
+                            "name": "bg_opacities1",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -583,7 +583,7 @@
                             "binding": {"kind": "uniform", "offset": 284, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_opacities3",
+                            "name": "bg_opacities2",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -594,7 +594,7 @@
                             "binding": {"kind": "uniform", "offset": 288, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_opacities4",
+                            "name": "bg_opacities3",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -605,7 +605,7 @@
                             "binding": {"kind": "uniform", "offset": 292, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_opacities5",
+                            "name": "bg_opacities4",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -616,7 +616,7 @@
                             "binding": {"kind": "uniform", "offset": 296, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_opacities6",
+                            "name": "bg_opacities5",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -627,7 +627,7 @@
                             "binding": {"kind": "uniform", "offset": 300, "size": 4, "elementStride": 0}
                         },
                         {
-                            "name": "bg_opacities7",
+                            "name": "bg_opacities6",
                             "type": {
                                 "kind": "scalar",
                                 "scalarType": "float32",
@@ -636,6 +636,17 @@
                                 ]
                             },
                             "binding": {"kind": "uniform", "offset": 304, "size": 4, "elementStride": 0}
+                        },
+                        {
+                            "name": "bg_opacities7",
+                            "type": {
+                                "kind": "scalar",
+                                "scalarType": "float32",
+                                "sizes": [
+                                    {"kind": "uniform", "value": 4, "alignment": 4}
+                                ]
+                            },
+                            "binding": {"kind": "uniform", "offset": 308, "size": 4, "elementStride": 0}
                         }
                     ],
                     "sizes": [
@@ -852,7 +863,7 @@
                                 "binding": {"kind": "uniform", "offset": 164, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "extra_cursor_fg",
+                                "name": "main_cursor_is_special",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -863,7 +874,7 @@
                                 "binding": {"kind": "uniform", "offset": 168, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "extra_cursor_bg",
+                                "name": "extra_cursor_fg",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -874,7 +885,7 @@
                                 "binding": {"kind": "uniform", "offset": 172, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "columns",
+                                "name": "extra_cursor_bg",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -885,7 +896,7 @@
                                 "binding": {"kind": "uniform", "offset": 176, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "lines",
+                                "name": "columns",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -896,7 +907,7 @@
                                 "binding": {"kind": "uniform", "offset": 180, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "sprites_xnum",
+                                "name": "lines",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -907,7 +918,7 @@
                                 "binding": {"kind": "uniform", "offset": 184, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "sprites_ynum",
+                                "name": "sprites_xnum",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -918,7 +929,7 @@
                                 "binding": {"kind": "uniform", "offset": 188, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "cursor_shape",
+                                "name": "sprites_ynum",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -929,7 +940,7 @@
                                 "binding": {"kind": "uniform", "offset": 192, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "cell_width",
+                                "name": "cursor_shape",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -940,7 +951,7 @@
                                 "binding": {"kind": "uniform", "offset": 196, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "cell_height",
+                                "name": "cell_width",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -951,7 +962,7 @@
                                 "binding": {"kind": "uniform", "offset": 200, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "cursor_x1",
+                                "name": "cell_height",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -962,7 +973,7 @@
                                 "binding": {"kind": "uniform", "offset": 204, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "cursor_x2",
+                                "name": "cursor_x1",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -973,7 +984,7 @@
                                 "binding": {"kind": "uniform", "offset": 208, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "cursor_y1",
+                                "name": "cursor_x2",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -984,7 +995,7 @@
                                 "binding": {"kind": "uniform", "offset": 212, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "cursor_y2",
+                                "name": "cursor_y1",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -995,10 +1006,10 @@
                                 "binding": {"kind": "uniform", "offset": 216, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "cursor_opacity",
+                                "name": "cursor_y2",
                                 "type": {
                                     "kind": "scalar",
-                                    "scalarType": "float32",
+                                    "scalarType": "uint32",
                                     "sizes": [
                                         {"kind": "uniform", "value": 4, "alignment": 4}
                                     ]
@@ -1006,7 +1017,7 @@
                                 "binding": {"kind": "uniform", "offset": 220, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "inactive_text_alpha",
+                                "name": "cursor_opacity",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1017,7 +1028,7 @@
                                 "binding": {"kind": "uniform", "offset": 224, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "fg_override_threshold",
+                                "name": "inactive_text_alpha",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1028,7 +1039,7 @@
                                 "binding": {"kind": "uniform", "offset": 228, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "row_offset",
+                                "name": "fg_override_threshold",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1039,7 +1050,7 @@
                                 "binding": {"kind": "uniform", "offset": 232, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "dim_opacity",
+                                "name": "row_offset",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1050,7 +1061,7 @@
                                 "binding": {"kind": "uniform", "offset": 236, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "blink_opacity",
+                                "name": "dim_opacity",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1061,10 +1072,10 @@
                                 "binding": {"kind": "uniform", "offset": 240, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_colors0",
+                                "name": "blink_opacity",
                                 "type": {
                                     "kind": "scalar",
-                                    "scalarType": "uint32",
+                                    "scalarType": "float32",
                                     "sizes": [
                                         {"kind": "uniform", "value": 4, "alignment": 4}
                                     ]
@@ -1072,7 +1083,7 @@
                                 "binding": {"kind": "uniform", "offset": 244, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_colors1",
+                                "name": "bg_colors0",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -1083,7 +1094,7 @@
                                 "binding": {"kind": "uniform", "offset": 248, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_colors2",
+                                "name": "bg_colors1",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -1094,7 +1105,7 @@
                                 "binding": {"kind": "uniform", "offset": 252, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_colors3",
+                                "name": "bg_colors2",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -1105,7 +1116,7 @@
                                 "binding": {"kind": "uniform", "offset": 256, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_colors4",
+                                "name": "bg_colors3",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -1116,7 +1127,7 @@
                                 "binding": {"kind": "uniform", "offset": 260, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_colors5",
+                                "name": "bg_colors4",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -1127,7 +1138,7 @@
                                 "binding": {"kind": "uniform", "offset": 264, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_colors6",
+                                "name": "bg_colors5",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -1138,7 +1149,7 @@
                                 "binding": {"kind": "uniform", "offset": 268, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_colors7",
+                                "name": "bg_colors6",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -1149,10 +1160,10 @@
                                 "binding": {"kind": "uniform", "offset": 272, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_opacities0",
+                                "name": "bg_colors7",
                                 "type": {
                                     "kind": "scalar",
-                                    "scalarType": "float32",
+                                    "scalarType": "uint32",
                                     "sizes": [
                                         {"kind": "uniform", "value": 4, "alignment": 4}
                                     ]
@@ -1160,7 +1171,7 @@
                                 "binding": {"kind": "uniform", "offset": 276, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_opacities1",
+                                "name": "bg_opacities0",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1171,7 +1182,7 @@
                                 "binding": {"kind": "uniform", "offset": 280, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_opacities2",
+                                "name": "bg_opacities1",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1182,7 +1193,7 @@
                                 "binding": {"kind": "uniform", "offset": 284, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_opacities3",
+                                "name": "bg_opacities2",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1193,7 +1204,7 @@
                                 "binding": {"kind": "uniform", "offset": 288, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_opacities4",
+                                "name": "bg_opacities3",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1204,7 +1215,7 @@
                                 "binding": {"kind": "uniform", "offset": 292, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_opacities5",
+                                "name": "bg_opacities4",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1215,7 +1226,7 @@
                                 "binding": {"kind": "uniform", "offset": 296, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_opacities6",
+                                "name": "bg_opacities5",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1226,7 +1237,7 @@
                                 "binding": {"kind": "uniform", "offset": 300, "size": 4, "elementStride": 0}
                             },
                             {
-                                "name": "bg_opacities7",
+                                "name": "bg_opacities6",
                                 "type": {
                                     "kind": "scalar",
                                     "scalarType": "float32",
@@ -1235,6 +1246,17 @@
                                     ]
                                 },
                                 "binding": {"kind": "uniform", "offset": 304, "size": 4, "elementStride": 0}
+                            },
+                            {
+                                "name": "bg_opacities7",
+                                "type": {
+                                    "kind": "scalar",
+                                    "scalarType": "float32",
+                                    "sizes": [
+                                        {"kind": "uniform", "value": 4, "alignment": 4}
+                                    ]
+                                },
+                                "binding": {"kind": "uniform", "offset": 308, "size": 4, "elementStride": 0}
                             }
                         ],
                         "sizes": [
@@ -1261,7 +1283,7 @@
                             "name": "color_table",
                             "type": {
                                 "kind": "array",
-                                "elementCount": 264,
+                                "elementCount": 272,
                                 "elementType": {
                                     "kind": "scalar",
                                     "scalarType": "uint32",
@@ -1271,14 +1293,14 @@
                                 },
                                 "uniformStride": 16,
                                 "sizes": [
-                                    {"kind": "uniform", "value": 4224, "alignment": 16}
+                                    {"kind": "uniform", "value": 4352, "alignment": 16}
                                 ]
                             },
-                            "binding": {"kind": "uniform", "offset": 0, "size": 4224, "elementStride": 16}
+                            "binding": {"kind": "uniform", "offset": 0, "size": 4352, "elementStride": 16}
                         }
                     ],
                     "sizes": [
-                        {"kind": "uniform", "value": 4224, "alignment": 16}
+                        {"kind": "uniform", "value": 4352, "alignment": 16}
                     ]
                 },
                 "containerVarLayout": {
@@ -1293,7 +1315,7 @@
                                 "name": "color_table",
                                 "type": {
                                     "kind": "array",
-                                    "elementCount": 264,
+                                    "elementCount": 272,
                                     "elementType": {
                                         "kind": "scalar",
                                         "scalarType": "uint32",
@@ -1303,17 +1325,17 @@
                                     },
                                     "uniformStride": 16,
                                     "sizes": [
-                                        {"kind": "uniform", "value": 4224, "alignment": 16}
+                                        {"kind": "uniform", "value": 4352, "alignment": 16}
                                     ]
                                 },
-                                "binding": {"kind": "uniform", "offset": 0, "size": 4224, "elementStride": 16}
+                                "binding": {"kind": "uniform", "offset": 0, "size": 4352, "elementStride": 16}
                             }
                         ],
                         "sizes": [
-                            {"kind": "uniform", "value": 4224, "alignment": 16}
+                            {"kind": "uniform", "value": 4352, "alignment": 16}
                         ]
                     },
-                    "binding": {"kind": "uniform", "offset": 0, "size": 4224, "elementStride": 0}
+                    "binding": {"kind": "uniform", "offset": 0, "size": 4352, "elementStride": 0}
                 },
                 "sizes": [
                     {"kind": "descriptorTableSlot", "value": 1}

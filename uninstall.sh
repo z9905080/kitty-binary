@@ -8,10 +8,14 @@ APP="$HOME/.local/kitty.app"
 
 for exe in kitty kitten; do
   link="$BIN_DIR/$exe"
-  if [ -L "$link" ] && readlink "$link" | grep -q '/bin/'"$exe"'$'; then
+  if [ -L "$link" ] && readlink "$link" | grep -Eq "/(bin|MacOS)/$exe\$"; then
     rm -f "$link" && echo "removed $link"
   fi
 done
+MAC_APP="$HOME/Applications/kitty.app"
+if [ -f "$MAC_APP/.installed-by-kitty-binary" ]; then
+  rm -rf "$MAC_APP" && echo "removed $MAC_APP"
+fi
 for f in kitty.desktop kitty-open.desktop; do
   [ -f "$APPS_DIR/$f" ] && rm -f "$APPS_DIR/$f" && echo "removed $APPS_DIR/$f"
 done

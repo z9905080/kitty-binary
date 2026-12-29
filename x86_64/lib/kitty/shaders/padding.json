@@ -4,17 +4,17 @@
   ],
   "entry_points": [
     {
-      "name": "vertex_main",
-      "stage": "vertex"
-    },
-    {
       "name": "fragment_main",
       "stage": "fragment"
+    },
+    {
+      "name": "vertex_main",
+      "stage": "vertex"
     }
   ],
   "imports": [
-    "utils",
-    "background"
+    "background",
+    "utils"
   ],
   "module": "",
   "path": "padding.slang",

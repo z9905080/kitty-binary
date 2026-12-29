@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "kitty.conf" 5 "Oct 01, 2026" "0.49.2" "kitty"
+.TH "kitty.conf" 5 "Nov 23, 2026" "0.51.1" "kitty"
 .SH Name
 kitty.conf \- Configuration file for kitty
 .SH Overview
@@ -50,9 +50,9 @@ current configuration by pressing \fBctrl+shift+f6\fP (\fB⌥\fP+\fB⌘\fP+\fB,\
 \fBkitty \-\-config\fP \%<#\:cmdoption-kitty-config> option or use the \fBKITTY_CONFIG_DIRECTORY\fP \%<#\:envvar-KITTY_CONFIG_DIRECTORY>
 environment variable. See \fBkitty \-\-config\fP \%<#\:cmdoption-kitty-config> for full details.
 .sp
-\fBComments\fP can be added to the config file as lines starting with the \fB#\fP
-character. This works only if the \fB#\fP character is the first character in the
-line.
+\fBComments\fP can be added to the config file as lines whose first non\-whitespace
+character is \fB#\fP\&. Trailing comments after configuration values are not
+generally supported.
 .sp
 \fBLines can be split\fP by starting the next line with the \fB\e\fP character.
 All leading whitespace and the \fB\e\fP character are removed.
@@ -377,7 +377,8 @@ box_drawing_scale 0.001, 1, 1.5, 2
 The sizes of the lines used for the box drawing Unicode characters. These values
 are in pts. They will be scaled by the monitor DPI to arrive at a pixel value.
 There must be four values corresponding to thin, normal, thick, and very thick
-lines.
+lines. The values apply at the configured \fBfont_size\fP, when the font size
+is changed, for example by zooming, the lines are scaled proportionally.
 .INDENT 0.0
 .TP
 .B undercurl_style
@@ -512,10 +513,11 @@ cursor #cccccc
 Default text cursor color. If set to the special value \fBnone\fP the cursor will
 be rendered with a \(dqreverse video\(dq effect. Its color will be the color of the
 text in the cell it is over and the text will be rendered with the background
-color of the cell. Note that if the program running in the terminal sets a
-cursor color, this takes precedence. Also, the cursor colors are modified if
-the cell background and foreground colors have very low contrast. Note that some
-themes set this value, so if you want to override it, place your value after
+color of the cell, including its effective DIM/FAINT foreground color. Note
+that if the program running in the terminal sets a cursor color, this takes
+precedence. Also, the cursor colors are modified if the cell background and
+foreground colors have very low contrast. Note that some themes set this value, so if you want to
+override it, place your value after
 the lines where the theme file is included.
 .INDENT 0.0
 .TP
@@ -584,7 +586,7 @@ cursor_beam_thickness 1.5
 .UNINDENT
 .UNINDENT
 .sp
-The thickness of the beam cursor (in pts).
+The thickness of the beam cursor (in pts). Scaled proportionally when the font size is changed from \fBfont_size\fP\&.
 .INDENT 0.0
 .TP
 .B cursor_underline_thickness
@@ -598,7 +600,7 @@ cursor_underline_thickness 2.0
 .UNINDENT
 .UNINDENT
 .sp
-The thickness of the underline cursor (in pts).
+The thickness of the underline cursor (in pts). Scaled proportionally when the font size is changed from \fBfont_size\fP\&.
 .INDENT 0.0
 .TP
 .B cursor_blink_interval
@@ -664,7 +666,9 @@ See \fBcursor_trail_decay\fP to control the animation speed and \fBcursor_trail_
 to control when a cursor trail is started. You can also have different styles of trail by
 using the \fBcustom_shaders\fP option, for example: \fBcustom_shaders cursor\-trail\-blaze\fP\&.
 To make fast cursor movements look smoother, use \fBcustom_shaders cursor\-trail\-motion\-blur\fP,
-which blurs the trail slightly along the direction it is moving.
+which blurs the trail slightly along the direction it is moving. For particles
+that fly off the cursor as it moves, use \fBcursor\-trail\-railgun\fP,
+\fBcursor\-trail\-torpedo\fP or \fBcursor\-trail\-pixiedust\fP\&.
 .INDENT 0.0
 .TP
 .B cursor_trail_decay
@@ -705,7 +709,8 @@ values are specified, the first sets the x (horizontal) threshold and the
 second sets the y (vertical) threshold. The values represent the minimum
 number of cells the cursor must move in each dimension before the trail is
 started. When the cursor moves less than the threshold in both dimensions,
-the trail is skipped, reducing unnecessary cursor trail animation.
+the trail is skipped, reducing unnecessary cursor trail animation. The
+threshold does not apply when the cursor moves to a different window.
 .INDENT 0.0
 .TP
 .B cursor_trail_color
@@ -1371,6 +1376,25 @@ are pressed, the URL is shown as long as the configured modifier is among them.
 \fBalways\fP to always show, or \fBnever\fP to never show.
 .INDENT 0.0
 .TP
+.B hyperlink_target_position
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+hyperlink_target_position top
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Where to display the URL shown by \fBshow_hyperlink_targets\fP\&. \fBtop\fP
+and \fBbottom\fP display it along that edge of the window, \fBbelow\fP
+displays it immediately below the hovered line. \fBtooltip\fP displays it
+in a small box, sized to fit the URL, just below the mouse cursor, like a web
+browser tooltip. In all cases, if the URL would cover the hovered line, it is
+displayed on the opposite side instead.
+.INDENT 0.0
+.TP
 .B underline_hyperlinks
 .UNINDENT
 .INDENT 0.0
@@ -1648,10 +1672,55 @@ mouse_map button\-name event\-type modes action
 .UNINDENT
 .sp
 Where \fBbutton\-name\fP is one of \fBleft\fP, \fBmiddle\fP, \fBright\fP,
-\fBb1\fP ... \fBb8\fP with added keyboard modifiers. For example:
-\fBctrl+shift+left\fP refers to holding the \fBCtrl\fP+\fBShift\fP keys while
-clicking with the left mouse button. The value \fBb1\fP ... \fBb8\fP can be
-used to refer to up to eight buttons on a mouse.
+\fBb1\fP ... \fBb8\fP, \fBwheel_up\fP, \fBwheel_down\fP,
+\fBwheel_left\fP, \fBwheel_right\fP with added keyboard modifiers. For example: \fBctrl+shift+left\fP refers to holding the
+\fBCtrl\fP+\fBShift\fP keys while clicking with the left mouse button. The value
+\fBb1\fP ... \fBb8\fP can be used to refer to up to eight buttons on a
+mouse. \fBwheel_up\fP and \fBwheel_down\fP refer to scrolling the mouse
+wheel (or touchpad) vertically, \fBwheel_left\fP and \fBwheel_right\fP
+horizontally. They only support the \fBpress\fP event type, which is triggered
+once per wheel step. A step is one click of a classic wheel,
+one notch of a high resolution wheel or 100 pixels of touchpad travel (scaled by
+\fBtouch_scroll_multiplier\fP). The direction follows the scroll direction of
+kitty, so a negative \fBwheel_scroll_multiplier\fP or
+\fBtouch_scroll_multiplier\fP swaps them. Inertial (momentum) scrolling does
+not trigger them. Mapping them replaces the normal scroll behavior for that
+combination of modifiers and mode. They cannot start a selection with
+\fBmouse_selection\fP \%<#\:action-mouse_selection>\&. For example, to change the font size with \fBCtrl\fP and
+the mouse wheel:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+mouse_map ctrl+wheel_up press ungrabbed,grabbed change_font_size all +2
+mouse_map ctrl+wheel_down press ungrabbed,grabbed change_font_size all \-2
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Or to switch tabs by scrolling horizontally with \fBCtrl\fP:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+mouse_map ctrl+wheel_left press ungrabbed,grabbed previous_tab
+mouse_map ctrl+wheel_right press ungrabbed,grabbed next_tab
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+\fBNote:\fP
+.INDENT 0.0
+.INDENT 3.5
+On macOS, holding \fBShift\fP while turning a classic mouse wheel is
+translated by the operating system into horizontal scrolling, so such a
+gesture triggers \fBshift+wheel_left\fP and \fBshift+wheel_right\fP
+rather than \fBshift+wheel_up\fP and \fBshift+wheel_down\fP\&. Touchpads
+are unaffected, so the same mapping can be reached by two different buttons
+depending on the device. Prefer a modifier other than \fBShift\fP for
+vertical wheel mappings that have to work with both.
+.UNINDENT
+.UNINDENT
 .sp
 \fBevent\-type\fP is one of \fBpress\fP, \fBrelease\fP,
 \fBdoublepress\fP, \fBtriplepress\fP, \fBclick\fP, \fBdoubleclick\fP\&.
@@ -1661,6 +1730,12 @@ grabbed by the program running in the terminal, or not. The values are
 \fBgrabbed\fP refers to when the program running in the terminal has requested
 mouse events. Note that the click and double click events have a delay of
 \fBclick_interval\fP to disambiguate from double and triple presses.
+.sp
+The mouse pointer changes to a hand and links are highlighted on hover only when
+the current keyboard modifiers and grabbed/ungrabbed mode match a mouse mapping
+that opens the link on a single \fBpress\fP, \fBrelease\fP or \fBclick\fP\&.
+Both update when modifiers are pressed or released, even if the mouse does not
+move. Mappings that require a double or triple click do not enable hover feedback.
 .sp
 You can run kitty with the \fBkitty \-\-debug\-input\fP \%<#\:cmdoption-kitty-debug-input> command line option
 to see mouse events. See the builtin actions below to get a sense of what is
@@ -2141,6 +2216,8 @@ if unspecified is to use \fBease\-in\-out\fP which fades slowly at the start, mi
 You can specify different easing functions for the fade\-in and fade\-out parts, like this:
 \fB2.0 ease\-in linear\fP\&. kitty
 supports all the CSS easing functions \%<https://\:developer\:.mozilla\:.org/\:en-US/\:docs/\:Web/\:CSS/\:easing-function>\&.
+For different effects, such as shaking the screen on a bell, you can instead use \fBcustom_shaders\fP, for example,
+\fBcustom_shaders screen\-shake\fP\&.
 .INDENT 0.0
 .TP
 .B visual_bell_color
@@ -2189,6 +2266,8 @@ Some text or a Unicode symbol to show on the tab if a window in the tab that
 does not have focus has a bell. If you want to use leading or trailing
 spaces, surround the text with quotes. See \fBtab_title_template\fP for how
 this is rendered.
+The bell indicator is cleared when the window is focused or by
+the \fBclear_bell_indicators\fP \%<#\:action-clear_bell_indicators> action.
 .sp
 For backwards compatibility, values of \fByes\fP, \fBy\fP and \fBtrue\fP
 are converted to the default bell symbol and \fBno\fP, \fBn\fP,
@@ -2258,9 +2337,7 @@ linux_bell_theme __custom
 .sp
 The XDG Sound Theme kitty will use to play the bell sound.
 On Wayland, when the compositor supports it, it is asked to play the system default
-bell sound, and this setting has no effect. Note that Hyprland claims to support this
-protocol, but does not actually play a sound \%<https://\:github\:.com/\:hyprwm/\:Hyprland/\:issues/\:10488>\&.
-This setting defaults to the custom theme name specified in the
+bell sound, and this setting has no effect. This setting defaults to the custom theme name specified in the
 XDG Sound theme specification \%<https://\:specifications\:.freedesktop\:.org/\:sound-theme-spec/\:latest/\:sound_lookup\:.html> with the contents:
 .INDENT 0.0
 .INDENT 3.5
@@ -2453,10 +2530,30 @@ single_window_margin_width \-1
 .UNINDENT
 .sp
 The window margin to use when only a single window is visible (in pts). Negative
-values will cause the value of \fBwindow_margin_width\fP to be used instead. A
-single value sets all four sides. Two values set the vertical and horizontal
-sides. Three values set top, horizontal and bottom. Four values set top, right,
-bottom and left.
+values will cause the value of \fBwindow_margin_width\fP to be used instead.
+A tab that has docks, including the docks of its OS window, never counts as
+showing a single window, see Docked windows \%<#\:docks>\&. A single value sets all four sides.
+Two values set the vertical and horizontal sides. Three values set top,
+horizontal and bottom. Four values set top, right, bottom and left.
+.INDENT 0.0
+.TP
+.B collapse_window_margins
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+collapse_window_margins no
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Normally, the gap between two neighboring windows is the sum of their margins,
+so it is twice as large as the gap between a window and the edge of the
+layout area. When enabled, the margins of neighboring windows collapse into
+each other, so that the gap between two windows is the same size as the gap
+at the edges, as set by \fBwindow_margin_width\fP\&. Note that when neighboring
+windows have different margins, the gap is the average of the two.
 .INDENT 0.0
 .TP
 .B window_padding_width
@@ -2488,10 +2585,11 @@ single_window_padding_width \-1
 .UNINDENT
 .sp
 The window padding to use when only a single window is visible (in pts). Negative
-values will cause the value of \fBwindow_padding_width\fP to be used instead. A
-single value sets all four sides. Two values set the vertical and horizontal
-sides. Three values set top, horizontal and bottom. Four values set top, right,
-bottom and left.
+values will cause the value of \fBwindow_padding_width\fP to be used instead.
+A tab that has docks, including the docks of its OS window, never counts as
+showing a single window, see Docked windows \%<#\:docks>\&. A single value sets all four sides.
+Two values set the vertical and horizontal sides. Three values set top,
+horizontal and bottom. Four values set top, right, bottom and left.
 .INDENT 0.0
 .TP
 .B placement_strategy
@@ -2506,8 +2604,9 @@ placement_strategy center
 .UNINDENT
 .sp
 When the window size is not an exact multiple of the cell size, the cell area of
-the terminal window will have some extra padding on the sides. You can control
-how that padding is distributed with this option. Using a value of
+the terminal window will have some extra padding on the sides. This padding is
+inside the window border, so that the borders of neighboring windows line up.
+You can control how that padding is distributed with this option. Using a value of
 \fBcenter\fP means the cell area will be placed centrally. A value of
 \fBtop\-left\fP means the padding will be only at the bottom and right edges.
 The value can be one of: \fBtop\-left\fP, \fBtop\fP, \fBtop\-right\fP,
@@ -2850,7 +2949,12 @@ window_title_template \(dq{fmt.fg.red}{bell_symbol}{activity_symbol}{fmt.fg.wind
 A template to render the window title bar text. Uses the same template syntax as
 \fBtab_title_template\fP\&. Available variables include: \fB{title}\fP,
 \fB{bell_symbol}\fP, \fB{activity_symbol}\fP, \fB{progress_percent}\fP,
-\fB{custom}\fP, \fB{fmt}\fP, \fB{is_active}\fP\&.
+\fB{custom}\fP, \fB{fmt}\fP, \fB{is_active}\fP and \fB{window}\fP, which is the window id and has
+the fields \fB{window.id}\fP, \fB{window.wd}\fP (working directory of the foreground process
+on the local machine), \fB{window.columns}\fP and \fB{window.lines}\fP\&. Note that, as with
+the tab bar, the title bar is only redrawn when something changes, such as the window title or
+the working directory being reported by Shell integration \%<#\:shell-integration>, so \fB{window.wd}\fP does not
+follow a change of directory that is not accompanied by one of these.
 You can also provide a custom \fBdraw_window_title(data)\fP function in
 \fBwindow_title_bar.py\fP in the kitty config directory, exposed as \fB{custom}\fP\&.
 .INDENT 0.0
@@ -3194,7 +3298,10 @@ tab_title_max_length 0
 The maximum number of cells that can be used to render the text in a tab.
 A value of zero means that no limit is applied. For vertical tab bars, kitty
 uses a default sidebar width sized for about twenty title cells when this is
-left unset.
+left unset. When it is set, the sidebar is made just wide enough to fit titles
+of this length along with the decorations drawn by \fBtab_bar_style\fP\&. With
+the \fBfade\fP style, use fewer values in \fBtab_fade\fP for a narrower
+sidebar.
 .INDENT 0.0
 .TP
 .B tab_title_max_lines
@@ -3326,6 +3433,13 @@ from the most recently focused window in the tab. Empty string if no progress is
 .B \fBtab.progress_percent\fP
 If a command running in a window reports the progress for a task, show this progress as a percentage
 from all windows in the tab, averaged. Empty string is no progress is reported.
+.TP
+.B \fBtab.program_status\fP
+If a program running in a window reports its status using the
+program status protocol \%<#\:program-status>, a short symbol for the most urgent
+status of all windows in the tab: blocked on the user, failed, finished or working
+(with percentage, if reported), followed by the number of windows in that status,
+if more than one. Empty string if no program reports a status.
 .TP
 .B \fBtab.children_mem_usage\fP
 The current memory usage of all child process of the tab and their descendants
@@ -3908,6 +4022,8 @@ whatever shell is set as the default shell for the current user. Note that on
 macOS if you change this, you might need to add \fB\-\-login\fP and
 \fB\-\-interactive\fP to ensure that the shell starts in interactive mode and
 reads its startup rc files. Environment variables are expanded in this setting.
+To run every program in new windows, not just the shell, via a wrapper, such as
+inside a container, see Wrapping the programs run in new windows \%<#\:launch-wrapper>\&.
 .INDENT 0.0
 .TP
 .B editor
@@ -4249,6 +4365,31 @@ reloading the config is not supported. Note that if kitty is invoked with comman
 arguments specifying a command to run, this option is ignored.
 .INDENT 0.0
 .TP
+.B restore_session_after_logout
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+restore_session_after_logout no
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+If enabled, when you log out, restart or shut down the computer while kitty is running,
+kitty saves its current state as a session \%<#\:sessions>, including the size, position
+and state of every OS Window \%<#\:term-os_window> and the scrollback of every window. The next
+time kitty is started, it restores that session, instead of using \fBstartup_session\fP\&.
+If several kitty instances were running, each is restored as a separate kitty instance, with the
+command line arguments and environment it originally had. Programs that were running in windows,
+other than the shell, are not started again. The saved session is used only once, and only when
+kitty is started without \fBkitty \-\-session\fP \%<#\:cmdoption-kitty-session> or a command to run. The saved state is deleted
+once it has been restored. On macOS, it is encrypted, with a key stored in your login keychain. Note
+that despite the encryption any process that runs as you can access the stored session data.
+On Linux, it is not encrypted and this requires a desktop portal that supports monitoring the
+session state. See Restoring kitty after logging out \%<#\:restore-after-logout> for details.
+.INDENT 0.0
+.TP
 .B clipboard_control
 .UNINDENT
 .INDENT 0.0
@@ -4569,9 +4710,15 @@ wayland_titlebar_color system
 .sp
 The color of the kitty window\(aqs titlebar on Wayland systems with client
 side window decorations such as GNOME. A value of \fBsystem\fP means to use
-the default system colors, a value of \fBbackground\fP means to use the
+the default system colors, following the desktop light/dark preference. If the
+desktop has no preference, the titlebar follows the background color of the
+currently active kitty window. A value of \fBbackground\fP means to always use the
 background color of the currently active kitty window and finally you can use an
 arbitrary color, such as \fB#12af59\fP or \fBred\fP\&.
+.sp
+The titlebar font, its size, the placement of the buttons and the actions
+performed when clicking on the titlebar are read from the GNOME desktop settings,
+via the desktop portal.
 .INDENT 0.0
 .TP
 .B macos_titlebar_color
@@ -4958,7 +5105,7 @@ application wide: kitty\(aqs own keyboard shortcuts, \fBkitty_mod\fP,
 \fBmouse_map\fP and the keys sent to the program running in the terminal all
 see the remapped modifier. Every mapping in \fBkitty.conf\fP is therefore
 written in terms of the modifier a key \fIbecomes\fP, not the one printed on the
-keycap — including the built\-in shortcuts, so \fBremap_modifiers ctrl super\fP
+keycap — including the built\-in shortcuts, so \fBremap_modifiers super:ctrl\fP
 moves every default \fBctrl+shift+…\fP binding onto the physical Super key
 unless you also change \fBkitty_mod\fP\&.
 .sp
@@ -6468,7 +6615,7 @@ also map a keybinding to load a different config file, for example:
 .INDENT 3.5
 .sp
 .EX
-map f5 load_config /path/to/alternative/kitty.conf
+map f5 load_config_file /path/to/alternative/kitty.conf
 .EE
 .UNINDENT
 .UNINDENT
@@ -7248,6 +7395,29 @@ map f5 set_colors \-\-configured /path/to/some/config/file/colors.conf
 .UNINDENT
 .INDENT 0.0
 .TP
+.B shader_event
+.UNINDENT
+.sp
+Send an event to the custom shaders \%<>
+.sp
+Groups in the custom shader pipeline that use the event as
+\fBuser:name\fP in their \fBanimation_start\fP, \fBanimation_stop\fP
+or \fBanimation_toggle\fP directives respond to it. By default the
+event is sent only to the active OS window, use \fBall\fP to send it
+to all OS windows. For example:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+# Start the animation of groups that have: animation_start user:find\-cursor
+map f1 shader_event find\-cursor
+# Toggle groups that have: animation_toggle user:notch in all OS windows
+map f2 shader_event notch all
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.TP
 .B show_error
 .UNINDENT
 .sp
@@ -7936,6 +8106,37 @@ Default shortcuts using this action:
 \fBctrl+shift+3\fP \%<#\:shortcut-kitty\:.Third-window>
 .INDENT 0.0
 .TP
+.B clear_bell_indicators
+.UNINDENT
+.sp
+Clear the bell indicators of windows
+.sp
+Clears the visual indicators of a rung bell, such as \fBbell_border_color\fP \%<#\:opt-kitty\:.bell_border_color>
+and \fBbell_on_tab\fP \%<#\:opt-kitty\:.bell_on_tab>, without needing to focus the windows that rang
+the bell. By default, clears them for all windows. Optionally, specify
+an expression to only clear them for matching windows. See
+Matching windows and tabs \%<#\:search-syntax> for details on the match expression.
+.sp
+The system attention request from \fBwindow_alert_on_bell\fP \%<#\:opt-kitty\:.window_alert_on_bell> is
+dismissed once all bell indicators in its OS window have been cleared.
+Not supported on Wayland, where such requests cannot be withdrawn.
+.sp
+For example:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+# Clear bell indicators in all windows
+map f1 clear_bell_indicators
+# Clear bell indicators only in the windows of the currently active tab
+map f2 clear_bell_indicators state:parent_focused
+# Clear bell indicators only in the windows of the focused OS window
+map f3 clear_bell_indicators state:focused_os_window
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.TP
 .B close_os_window
 .UNINDENT
 .sp
@@ -8241,9 +8442,10 @@ Uses perceptual color difference (deltaE OK) to minimize visible changes
 Maximizes color saturation while staying in gamut
 .UNINDENT
 .sp
-This ensures that wide gamut colors gracefully degrade on standard sRGB displays while
-taking full advantage of wide gamut displays when available. The mapping happens
-automatically \- you don\(aqt need to do anything special.
+Colors specified in these formats are converted to 8\-bit sRGB values when
+parsed, regardless of the display\(aqs color gamut. This mapping does not preserve
+colors outside sRGB for wide gamut displays. On macOS, \fBmacos_colorspace\fP \%<#\:opt-kitty\:.macos_colorspace>
+separately controls how the resulting RGB values are interpreted.
 .sp
 For example, \fBoklch(0.7 0.4 25)\fP might be too saturated for sRGB but will be
 automatically adjusted to fit while preserving the perceived hue and lightness.

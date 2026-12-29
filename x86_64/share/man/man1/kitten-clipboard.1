@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "kitten-clipboard" 1 "Oct 01, 2026" "0.49.2" "kitty"
+.TH "kitten-clipboard" 1 "Nov 23, 2026" "0.51.1" "kitty"
 .SH Name
 kitten-clipboard \- Copy/paste with the system clipboard, even over SSH
 .SH Overview
@@ -164,7 +164,7 @@ The mimetype of the specified file. Useful when the auto\-detected mimetype is l
 .INDENT 0.0
 .TP
 .B \-\-alias <ALIAS>, \-a <ALIAS>
-Specify aliases for MIME types. Aliased MIME types are considered equivalent. When copying to clipboard both the original and alias are made available on the clipboard. When copying from clipboard if the original is not found, the alias is used, as a fallback. Can be specified multiple times to create multiple aliases. For example: \fB\-\-alias text/plain=text/x\-rst\fP makes \fBtext/plain\fP an alias of \fBtext/rst\fP\&. Aliases are not used in filter mode. An alias for \fBtext/plain\fP is automatically created if \fBtext/plain\fP is not present in the input data, but some other \fBtext/*\fP MIME is present.
+Specify aliases for MIME types. Aliased MIME types are considered equivalent. When copying to clipboard both the original and alias are made available on the clipboard. When copying from clipboard if the original is not found, the alias is used, as a fallback. Can be specified multiple times to create multiple aliases. For example: \fB\-\-alias text/plain=text/x\-rst\fP makes \fBtext/plain\fP an alias of \fBtext/x\-rst\fP\&. Aliases are not used in filter mode. An alias for \fBtext/plain\fP is automatically created if \fBtext/plain\fP is not present in the input data, but some other \fBtext/*\fP MIME is present.
 .UNINDENT
 .INDENT 0.0
 .TP

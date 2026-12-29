@@ -29,7 +29,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "kitten-command-palette" 1 "Oct 01, 2026" "0.49.2" "kitty"
+.TH "kitten-command-palette" 1 "Nov 23, 2026" "0.51.1" "kitty"
 .SH Name
 kitten-command-palette \- Browse and trigger keyboard shortcuts and actions
 .SH Overview
@@ -197,6 +197,22 @@ their visibility. This preference is remembered across sessions.
 Unmapped actions are useful for discovering functionality that you may not have
 configured a shortcut for. You can run them directly from the palette, or note
 the action name and add a mapping in \fBkitty.conf\fP\&.
+.SH Pinning frequently used actions
+.sp
+When the search query is empty, actions defined with \fBaction_alias\fP \%<#\:opt-kitty\:.action_alias> and
+\fBkitten_alias\fP \%<#\:opt-kitty\:.kitten_alias> are shown at the top of the palette, above all other
+actions. They are shown even when unmapped actions are hidden with \fBF12\fP\&.
+To keep actions you use often at the top, define an alias for each of them in
+\fBkitty.conf\fP, for example:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+action_alias fav_session launch \-\-type=background kitty \-\-session ~/.config/kitty/last.session
+action_alias fav_detach detach_tab ask
+.EE
+.UNINDENT
+.UNINDENT
 .SH Custom keyboard modes
 .sp
 If you have defined custom keyboard modes \%<#\:modal-mappings> in your

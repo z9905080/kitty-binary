@@ -20,6 +20,7 @@ struct CellRenderData_0
     uint default_fg_0;
     uint url_style_0;
     uint inverted_0;
+    uint main_cursor_is_special_0;
     uint extra_cursor_fg_0;
     uint extra_cursor_bg_0;
     uint columns_0;
@@ -75,6 +76,7 @@ layout(std140) uniform block_CellRenderData_0
     uint default_fg_0;
     uint url_style_0;
     uint inverted_0;
+    uint main_cursor_is_special_0;
     uint extra_cursor_fg_0;
     uint extra_cursor_bg_0;
     uint columns_0;
@@ -113,13 +115,13 @@ layout(std140) uniform block_CellRenderData_0
 };
 struct ColorTable_0
 {
-    uint  color_table_0[264];
+    uint  color_table_0[272];
 };
 
 // layout(binding = 1)
 layout(std140) uniform block_ColorTable_0
 {
-    uint  color_table_0[264];
+    uint  color_table_0[272];
 };
 struct GammaLUT_0
 {
@@ -161,14 +163,14 @@ uniform vec2 across2_0;
 // }entryPointParams_0;
 const uvec2  pad_pos_map_0[4] = uvec2[](uvec2(1U, 0U), uvec2(1U, 1U), uvec2(0U, 1U), uvec2(0U, 0U));
 const uint  cursor_shape_map_0[5] = uint[](0U, 0U, 2U, 3U, 4U);
-vec3 if_one_then_0(vec3 condition_0, vec3 thenval_0, vec3 elseval_0)
+vec3 if_less_than_0(vec3 a_0, vec3 b_0, vec3 thenval_0, vec3 elseval_0)
 {
-    return mix(elseval_0, thenval_0, condition_0);
+    return mix(thenval_0, elseval_0, step(b_0, a_0));
 }
 
-vec3 if_less_than_0(vec3 a_0, vec3 b_0, vec3 thenval_1, vec3 elseval_1)
+vec3 if_one_then_0(vec3 condition_0, vec3 thenval_1, vec3 elseval_1)
 {
-    return mix(thenval_1, elseval_1, step(b_0, a_0));
+    return mix(elseval_1, thenval_1, condition_0);
 }
 
 float if_one_then_1(float condition_1, float thenval_2, float elseval_2)
@@ -281,7 +283,7 @@ ColorPair_0 if_one_then_pair_0(float condition_2, ColorPair_0 thenval_4, ColorPa
 ColorPair_0 resolve_extra_cursor_colors_0(vec3 cell_bg_1, vec3 cell_fg_1, ColorPair_0 main_cursor_0)
 {
     vec3 _S6 = main_cursor_0.bg_0;
-    return if_one_then_pair_0(float_x24init_0(zero_or_one_0(abs(float((extra_cursor_bg_0) & 255U) - 1.0))), ColorPair_x24init_0(resolve_dynamic_color_0(extra_cursor_bg_0, extra_cursor_bg_lin_0.xyz, _S6, _S6), resolve_dynamic_color_0(extra_cursor_fg_0, extra_cursor_fg_lin_0.xyz, cell_bg_1, main_cursor_0.fg_0)), resolve_extra_cursor_colors_for_special_cursor_0(cell_bg_1, cell_fg_1));
+    return if_one_then_pair_0(float_x24init_0(zero_or_one_0(abs(float(((extra_cursor_bg_0) >> 24) & 255U) - 1.0))), ColorPair_x24init_0(resolve_dynamic_color_0(extra_cursor_bg_0, extra_cursor_bg_lin_0.xyz, _S6, _S6), resolve_dynamic_color_0(extra_cursor_fg_0, extra_cursor_fg_lin_0.xyz, cell_bg_1, main_cursor_0.fg_0)), resolve_extra_cursor_colors_for_special_cursor_0(cell_bg_1, cell_fg_1));
 }
 
 float background_opacity_for_0(uint bg_2, uint colorval_0, float opacity_if_matched_0)
@@ -299,6 +301,7 @@ struct CellData_0
 {
     float has_cursor_0;
     float has_block_cursor_0;
+    float reverse_video_cursor_0;
     uvec2 pos_0;
     uint cursor_fg_sprite_idx_0;
     ColorPair_0 cursor_0;
@@ -347,10 +350,14 @@ BackgroundOutput_0 compute_background_0(uvec3 colors_0, uvec2 sprite_idx_0, uint
     ColorPair_0 main_cursor_1;
     main_cursor_1.bg_0 = main_cursor_bg_lin_0.xyz;
     main_cursor_1.fg_0 = main_cursor_fg_lin_0.xyz;
-    ColorPair_0 cursor_1 = if_one_then_pair_0(has_main_cursor_0, main_cursor_1, resolve_extra_cursor_colors_0(bg_5, foreground_1, main_cursor_1));
+    ColorPair_0 cursor_1 = if_one_then_pair_0(has_main_cursor_0, main_cursor_1, resolve_extra_cursor_colors_0(bg_5, if_one_then_0(vec3(float(((sprite_idx_0[1]) >> 7) & 1U)), mix(bg_5, foreground_1, vec3(dim_opacity_0)), foreground_1), main_cursor_1));
+    uint extra_cursor_bg_type_0 = ((extra_cursor_bg_0) >> 24) & 255U;
+    float explicit_extra_reverse_video_0 = float(one_if_equal_zero_otherwise_1(extra_cursor_bg_type_0, 1U));
+    float inherited_reverse_video_0 = float(main_cursor_is_special_0) * float(one_if_equal_zero_otherwise_1(extra_cursor_bg_type_0, 0U)) * float(one_if_equal_zero_otherwise_1(((extra_cursor_fg_0) >> 24) & 255U, 0U));
     CellData_0 cell_data_1;
     cell_data_1.has_cursor_0 = has_cursor_1;
     cell_data_1.has_block_cursor_0 = is_block_cursor_0;
+    cell_data_1.reverse_video_cursor_0 = float_x24init_0(if_one_then_1(has_main_cursor_0, float(main_cursor_is_special_0), max(explicit_extra_reverse_video_0, inherited_reverse_video_0)));
     cell_data_1.pos_0 = cell_pos_map_0[vertex_id_0];
     cell_data_1.cursor_fg_sprite_idx_0 = cursor_shape_map_0[int(final_cursor_shape_0)];
     cell_data_1.cursor_0 = cursor_1;

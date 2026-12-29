@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "kitten-panel" 1 "Oct 01, 2026" "0.49.2" "kitty"
+.TH "kitten-panel" 1 "Nov 23, 2026" "0.51.1" "kitty"
 .SH Name
 kitten-panel \- Use a command line program to draw a GPU accelerated panel on your desktop
 .SH Overview
@@ -285,6 +285,18 @@ Listen on the specified socket address for control messages. For example, \fBkit
 .B \-\-toggle\-visibility [=no]
 When set and using \fB\-\-single\-instance\fP will toggle the visibility of the existing panel rather than creating a new one.
 Default: \fBno\fP
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-if\-running <IF_RUNNING>
+When using \fB\-\-toggle\-visibility\fP and a program to run is specified on the command line, controls what happens if the panel is already running. The default, \fBignore\fP, ignores the program and just toggles the visibility of the panel. \fBnew\-tab\fP runs the program in a new tab in the existing panel and \fBnew\-window\fP runs it in a new window in the active tab of the existing panel. In both these cases, the panel is made visible, if hidden.
+Default: \fBignore\fP
+Choices: \fBignore\fP, \fBnew\-tab\fP, \fBnew\-window\fP
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-hold [=no]
+Remain open, at a shell prompt, after the program run in the panel exits.
 .UNINDENT
 .INDENT 0.0
 .TP

@@ -29,7 +29,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "kitty" 1 "Oct 01, 2026" "0.49.2" "kitty"
+.TH "kitty" 1 "Nov 23, 2026" "0.51.1" "kitty"
 .SH Name
 kitty \- The fast, feature rich terminal emulator
 .INDENT 0.0
@@ -74,6 +74,8 @@ If this option is not specified, config files are searched for in the order: \fB
 If the environment variable \fBKITTY_CONFIG_DIRECTORY\fP \%<#\:envvar-KITTY_CONFIG_DIRECTORY> is specified, that directory is always used and the above searching does not happen.
 .sp
 If \fB/etc/xdg/kitty/kitty.conf\fP exists, it is merged before (i.e. with lower priority) than any user config files. It can be used to specify system\-wide defaults for all users. You can use either \fB\-\fP or \fB/dev/stdin\fP to read the config from STDIN.
+.sp
+When \fBNONE\fP is used, other files in the kitty config directory that are normally loaded automatically are also ignored, namely, the automatic color theme files (\fB*\-theme.auto.conf\fP), \fBopen\-actions.conf\fP, \fBlaunch\-actions.conf\fP, \fBmime.types\fP, \fBpaste\-actions.py\fP, \fBnotifications.py\fP and the custom window icon (\fBkitty.app.png\fP).
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -129,7 +131,7 @@ Listen on the specified socket address for control messages. For example, \fBkit
 .INDENT 0.0
 .TP
 .B \-\-start\-as <START_AS>
-Control how the initial kitty OS window is created. Note that this is applies to all OS Windows if you use the \fBkitty \-\-session\fP option to create multiple OS Windows. Any OS Windows state specified in the session file gets overriden.
+Control how the initial kitty OS window is created. Note that this is applies to all OS Windows if you use the \fBkitty \-\-session\fP option to create multiple OS Windows. Any OS Windows state specified in the session file gets overridden.
 Default: \fBnormal\fP
 Choices: \fBfullscreen\fP, \fBhidden\fP, \fBmaximized\fP, \fBminimized\fP, \fBnormal\fP
 .UNINDENT
@@ -453,8 +455,11 @@ map ctrl+p nth_window \-1
 \fBnth_window\fP \%<#\:action-nth_window> will focus the nth window for positive numbers (starting from
 zero) and the previously active windows for negative numbers.
 .sp
-To switch to the nth OS window, you can define \fBnth_os_window\fP \%<#\:action-nth_os_window>\&. Only
-positive numbers are accepted, starting from one.
+To switch to the nth OS window, you can define \fBnth_os_window\fP \%<#\:action-nth_os_window>\&. Positive
+numbers start from one, and numbers larger than the number of OS windows focus
+the last one. Negative numbers select previously active OS windows. Zero
+refocuses the current or most recently focused OS window, if the window manager
+allows applications to grab focus.
 .sp
 You can define shortcuts to detach the current window and move it to another tab
 or another OS window:
@@ -474,6 +479,22 @@ map ctrl+f3 detach_window tab\-left
 map ctrl+f3 detach_window new\-tab\-left
 # asks which tab to move the window into
 map ctrl+f4 detach_window ask
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+The \fBdetach_window\fP \%<#\:action-detach_window> action also accepts the options of \fBkitten @ detach\-window\fP,
+which can be combined with \fBlaunch \-\-focus\-existing\fP \%<#\:cmdoption-launch-focus-existing> to use tabs like
+named workspaces, switching to a tab, or sending the current window to it,
+creating the tab if it does not exist:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+# switch to the tab named 1, creating it if needed
+map ctrl+1 launch \-\-type=tab \-\-tab\-title=1 \-\-location=by\-title \-\-focus\-existing=@title
+# move the current window to the tab named 1, creating it if needed
+map ctrl+shift+1 detach_window \-\-target\-tab=@title \-\-tab\-title=1 \-\-location=by\-title \-\-create\-if\-missing
 .EE
 .UNINDENT
 .UNINDENT

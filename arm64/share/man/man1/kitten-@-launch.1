@@ -1,4 +1,4 @@
-.TH "kitten-@-launch" "1" "Oct 01, 2026" "0.49.2" "kitten Manual"
+.TH "kitten-@-launch" "1" "Nov 23, 2026" "0.51.1" "kitten Manual"
 .SH Name
 kitten-@-launch \- Run an arbitrary process in a new window/tab
 .SH Usage
@@ -62,6 +62,17 @@ Where to launch the child process:
 window
     A new kitty window in the current tab
 
+window\-dock
+    A new kitty window docked to an edge of the active window in the current tab. It is shown whenever that window is shown and is closed when that window is closed. Use 
+.B \-\-dock\-edge and 
+.B \-\-dock\-size to control where it is placed. See docks.
+
+tab\-dock
+    A new kitty window docked to an edge of the current tab, the layout arranges the other windows in the remaining space. It is closed when the last non\-docked window in the tab is closed. See docks.
+
+os\-window\-dock
+    A new kitty window docked to an edge of the current OS window, below the tab bar. It is shown in every tab of the OS window, outside the docks of the tab, and is closed when the OS window is closed. See docks.
+
 tab
     A new tab in the current OS window. Not available when the launch <launch> command is used in startup sessions.
 
@@ -89,14 +100,37 @@ os\-panel
 
 
 
-Choices: window, background, clipboard, os-panel, os-window, overlay, overlay-main, primary, tab
+Choices: window, background, clipboard, os-panel, os-window, os-window-dock, overlay, overlay-main, primary, tab, tab-dock, window-dock
+.TP
+.BI "--dock-edge" " [=bottom]"
+The edge at which to place a window\-dock, tab\-dock or os\-window\-dock window. When there are multiple docks at an edge, later docks are placed inside earlier ones.
+
+Choices: bottom, left, right, top
+.TP
+.BI "--dock-size" " [=1]"
+The size of a window\-dock, tab\-dock or os\-window\-dock window. For docks at the top or bottom edge this is a number of rows, for docks at the left or right edge a number of columns. The space for the window\[aq]s margin, border and padding is added to it. Alternately, add a % suffix to specify the size as a percentage of the window, tab or OS window being docked to, including the window\[aq]s decorations, for example: 25%.
+.TP
+.BI "--dock-skip-focus" " [=no]"
+Prevent a window\-dock, tab\-dock or os\-window\-dock window from ever getting keyboard focus. Useful for docks that only display information, such as status bars.
 .TP
 .BI "--dont-take-focus, --keep-focus" " [=no]"
 Keep the focus on the currently active window instead of switching to the newly opened window.
 .TP
+.BI "--focus-existing" 
+A match expression to select an existing window or tab. If a match is found, it is focused and nothing new is launched, otherwise the launch proceeds as normal. When 
+.B \-\-type is tab the expression selects tabs, otherwise it selects windows, in all OS Windows. See search_syntax for the syntax for specifying windows and tabs. The special value @title matches the tab whose title is exactly the value of 
+.B \-\-tab\-title or, for other types, the window whose title is exactly the value of 
+.B \-\-window\-title. Unlike a match expression, @title only considers the tabs shown in the tab bar of the OS Window in which the new tab/window would be created, so tabs hidden by 
+.B tab_bar_filter are ignored. For the os\-window and os\-panel types, it considers windows in all OS Windows. If 
+.B \-\-keep\-focus is also specified, the matched window/tab is not focused. Has no effect for the background, clipboard and primary types and in startup sessions. Useful for mapping a key to switch to a window or tab, creating it if it does not exist, for example::
+
+
+    map ctrl+1 launch \-\-type=tab \-\-tab\-title=1 \-\-location=by\-title \-\-focus\-existing=@title
+.TP
 .BI "--cwd" 
 The working directory for the newly launched child. Use the special value current to use the working directory of the 
-.B \-\-source\-window. The special value last_reported uses the last working directory reported by the shell (needs shell_integration to work). The special value oldest works like current but uses the working directory of the oldest foreground process associated with the currently active window rather than the newest foreground process. Finally, the special value root refers to the process that was originally started when the window was created.
+.B \-\-source\-window. The special value last_reported uses the last working directory reported by the shell (needs shell_integration to work). The special value oldest works like current but uses the working directory of the oldest foreground process associated with the currently active window rather than the newest foreground process. Finally, the special value root refers to the process that was originally started when the window was created. If kitty itself started that process via a wrapper, such as 
+.I /usr/bin/login on macOS, the wrapper is ignored and its first child is used instead. The working directory reported by the shell is used only when the root process is in the foreground.
 
 When opening in the same working directory as the current window causes the new window to connect to a remote host, you can use the 
 .B \-\-hold\-after\-ssh flag to prevent the new window from closing when the connection is terminated.
@@ -130,10 +164,11 @@ Copy the environment variables from the
 .B \-\-copy\-env.
 .TP
 .BI "--location" " [=default]"
-Where to place the newly created window when it is added to a tab which already has existing windows in it. after and before place the new window before or after the active window. neighbor is a synonym for after. Also applies to creating a new tab, where the value of after will cause the new tab to be placed next to the current tab instead of at the end. The values of vsplit, hsplit and split are only used by the splits layout and control if the new window is placed in a vertical, horizontal or automatic split with the currently active window. The default is to place the window in a layout dependent manner, typically, after the currently active window. See 
+Where to place the newly created window when it is added to a tab which already has existing windows in it. after and before place the new window before or after the active window. neighbor is a synonym for after. Also applies to creating a new tab, where the value of after will cause the new tab to be placed next to the current tab instead of at the end. The value by\-title applies only to new tabs, it places the new tab before the first tab whose title sorts after the title of the new tab, as specified by 
+.B \-\-tab\-title. This keeps tabs in alphabetical order, if they already are. The values of vsplit, hsplit and split are only used by the splits layout and control if the new window is placed in a vertical, horizontal or automatic split with the currently active window. The default is to place the window in a layout dependent manner, typically, after the currently active window. See 
 .B \-\-next\-to to use a window other than the currently active window.
 
-Choices: default, after, before, first, hsplit, last, neighbor, split, vsplit
+Choices: default, after, before, by-title, first, hsplit, last, neighbor, split, vsplit
 .TP
 .BI "--next-to" 
 A match expression to select the window next to which the new window is created. See search_syntax for the syntax for specifying windows. If not specified defaults to the active window. When used via remote control this option is ignored unless the matched window is in the target tab (default active tab). When using 
@@ -265,7 +300,7 @@ Change colors in the newly launched window. You can either specify a path to a
     \-\-color background=white \-\-color foreground=red
 .TP
 .BI "--spacing" 
-Set the margin and padding for the newly created window. For example: margin=20 or padding\-left=10 or margin\-h=30. The shorthand form sets all values, the *\-h and *\-v variants set horizontal and vertical values. Can be specified multiple times. Note that this is ignored for overlay windows as these use the settings from the base window.
+Set the margin and padding for the newly created window. For example: margin=20 or padding\-left=10 or margin\-h=30. The shorthand form sets all values, the *\-h (or *\-horizontal) and *\-v (or *\-vertical) variants set horizontal and vertical values. The special value default resets to using the default value. Can be specified multiple times. Note that this is ignored for overlay windows as these use the settings from the base window.
 .TP
 .BI "--watcher, -w" 
 Path to a Python file. Appropriately named functions in this file will be called for various events, such as when the window is resized, focused or closed. See the section on watchers in the launch command documentation: watchers. Relative paths are resolved relative to the kitty config directory. Global watchers for all windows can be specified with 

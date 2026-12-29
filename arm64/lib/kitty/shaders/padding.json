@@ -13,8 +13,8 @@
     }
   ],
   "imports": [
-    "background",
-    "utils"
+    "utils",
+    "background"
   ],
   "module": "",
   "path": "padding.slang",

@@ -29,7 +29,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "kitten-choose-files" 1 "Oct 01, 2026" "0.49.2" "kitty"
+.TH "kitten-choose-files" 1 "Nov 23, 2026" "0.51.1" "kitty"
 .SH Name
 kitten-choose-files \- Choose files, fast
 .SH Overview
@@ -73,7 +73,7 @@ chosen in a command line, use, for example:
 .INDENT 3.5
 .sp
 .EX
-some\-command $(kitten choose\-files)
+some\-command \(dq$(kitten choose\-files)\(dq
 .EE
 .UNINDENT
 .UNINDENT
@@ -489,7 +489,8 @@ The command must output preview data to STDOUT, as a JSON object:
 .sp
 The lines can contain SGR formatting escape codes and will be displayed as is at the
 top of the preview panel. The image is optional and must be in one of the JPEG, PNG, GIF, WEBP, APNG
-formats.
+formats. Generated previews are cached, so when changing the program or its output you should
+also use the \fB\-\-clear\-cache\fP flag otherwise it will not affect already cached previews.
 .SH Keyboard shortcuts
 .INDENT 0.0
 .TP

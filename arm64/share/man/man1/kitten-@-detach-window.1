@@ -1,4 +1,4 @@
-.TH "kitten-@-detach-window" "1" "Oct 01, 2026" "0.49.2" "kitten Manual"
+.TH "kitten-@-detach-window" "1" "Nov 23, 2026" "0.51.1" "kitten Manual"
 .SH Name
 kitten-@-detach-window \- Detach the specified windows and place them in a different/new tab
 .SH Usage
@@ -54,13 +54,31 @@ When using the env field to match on environment variables, you can specify only
 
 The field state matches on the state of the tab. Supported states are: active, focused, needs_attention, parent_active, parent_focused and focused_os_window. Active tabs are the tabs that are active in their parent OS window. There is only one focused tab and it is the tab to which keyboard events are delivered. If no tab is focused, the last focused tab is matched. The value focused_os_window matches all tabs in the currently focused OS window.
 
-Note that you can use the kitten @ ls command to get a list of tabs. Use the special value new to move to a new tab.
+Note that you can use the kitten @ ls command to get a list of tabs. Use the special value new to move to a new tab. The special value @title selects the tab whose title is exactly the value of 
+.B \-\-tab\-title, considering only the tabs shown in the tab bar of the active OS Window, so tabs hidden by 
+.B tab_bar_filter are ignored.
 .TP
 .BI "--self" " [=no]"
 Detach the window this command is run in, rather than the active window.
 .TP
 .BI "--stay-in-tab" " [=no]"
 Keep the focus on a window in the currently focused tab after moving the specified windows.
+.TP
+.BI "--tab-title" 
+The title for the tab, when moving to a newly created tab.
+.TP
+.BI "--location" " [=default]"
+Where to place the newly created tab, when moving to a new tab. after and before place it next to the currently active tab, neighbor is a synonym for after. by\-title places the new tab before the first tab whose title sorts after 
+.B \-\-tab\-title. The default is to place it at the end.
+
+Choices: default, after, before, by-title, first, last, neighbor
+.TP
+.BI "--create-if-missing" " [=no]"
+If no tab matches 
+.B \-\-target\-tab, create a new tab and move the windows to it, instead of failing. Combined with @title, this can be used to send windows to a named tab, creating it if needed. For example::
+
+
+    kitten @ detach\-window \-\-target\-tab=@title \-\-tab\-title=1 \-\-location=by\-title \-\-create\-if\-missing
 .TP
 .BI "--help, -h" " [=no]"
 Show help for this command

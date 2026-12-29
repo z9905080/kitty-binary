@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "kitten-desktop-ui" 1 "Oct 01, 2026" "0.49.2" "kitty"
+.TH "kitten-desktop-ui" 1 "Nov 23, 2026" "0.51.1" "kitty"
 .SH Name
 kitten-desktop-ui \- kitten Documentation
 .SH Overview
@@ -121,7 +121,8 @@ provide implementations for some backends as well. Service discovery and
 configuring which backend to use happens via the \fBxdg\-desktop\-portal\fP
 program, usually found at \fB/usr/lib/xdg\-desktop\-portal\fP\&.
 .sp
-It can be configured by files in \fB~/.local/share/xdg\-desktop\-portal\fP\&. See
+It can be configured by files in \fB$XDG_CONFIG_HOME/xdg\-desktop\-portal\fP,
+which defaults to \fB~/.config/xdg\-desktop\-portal\fP\&. See
 man portals.conf \%<https://\:man\:.archlinux\:.org/\:man/\:portals\:.conf.5>\&. The
 \fBkitten desktop\-ui enable\-portal\fP command takes care of the setup for you
 automatically. If you want to customize exactly which services to use this
@@ -170,7 +171,7 @@ Read the \fBportals.conf\fP man page and run:
 .INDENT 3.5
 .sp
 .EX
-/usr/lib/xdg\-desktop\-portal \-r v
+/usr/lib/xdg\-desktop\-portal \-r \-v
 .EE
 .UNINDENT
 .UNINDENT

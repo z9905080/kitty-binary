@@ -20,6 +20,7 @@ struct CellRenderData_0
     uint default_fg_0;
     uint url_style_0;
     uint inverted_0;
+    uint main_cursor_is_special_0;
     uint extra_cursor_fg_0;
     uint extra_cursor_bg_0;
     uint columns_0;
@@ -75,6 +76,7 @@ layout(std140) uniform block_CellRenderData_0
     uint default_fg_0;
     uint url_style_0;
     uint inverted_0;
+    uint main_cursor_is_special_0;
     uint extra_cursor_fg_0;
     uint extra_cursor_bg_0;
     uint columns_0;
@@ -113,13 +115,13 @@ layout(std140) uniform block_CellRenderData_0
 };
 struct ColorTable_0
 {
-    uint  color_table_0[264];
+    uint  color_table_0[272];
 };
 
 // layout(binding = 3)
 layout(std140) uniform block_ColorTable_0
 {
-    uint  color_table_0[264];
+    uint  color_table_0[272];
 };
 struct GammaLUT_0
 {
@@ -265,7 +267,7 @@ ColorPair_0 if_one_then_pair_0(float condition_2, ColorPair_0 thenval_4, ColorPa
 ColorPair_0 resolve_extra_cursor_colors_0(vec3 cell_bg_1, vec3 cell_fg_1, ColorPair_0 main_cursor_0)
 {
     vec3 _S6 = main_cursor_0.bg_0;
-    return if_one_then_pair_0(float_x24init_0(zero_or_one_0(abs(float((extra_cursor_bg_0) & 255U) - 1.0))), ColorPair_x24init_0(resolve_dynamic_color_0(extra_cursor_bg_0, extra_cursor_bg_lin_0.xyz, _S6, _S6), resolve_dynamic_color_0(extra_cursor_fg_0, extra_cursor_fg_lin_0.xyz, cell_bg_1, main_cursor_0.fg_0)), resolve_extra_cursor_colors_for_special_cursor_0(cell_bg_1, cell_fg_1));
+    return if_one_then_pair_0(float_x24init_0(zero_or_one_0(abs(float(((extra_cursor_bg_0) >> 24) & 255U) - 1.0))), ColorPair_x24init_0(resolve_dynamic_color_0(extra_cursor_bg_0, extra_cursor_bg_lin_0.xyz, _S6, _S6), resolve_dynamic_color_0(extra_cursor_fg_0, extra_cursor_fg_lin_0.xyz, cell_bg_1, main_cursor_0.fg_0)), resolve_extra_cursor_colors_for_special_cursor_0(cell_bg_1, cell_fg_1));
 }
 
 float background_opacity_for_0(uint bg_2, uint colorval_0, float opacity_if_matched_0)
@@ -283,6 +285,7 @@ struct CellData_0
 {
     float has_cursor_0;
     float has_block_cursor_0;
+    float reverse_video_cursor_0;
     uvec2 pos_0;
     uint cursor_fg_sprite_idx_0;
     ColorPair_0 cursor_0;
@@ -331,10 +334,14 @@ BackgroundOutput_0 compute_background_0(uvec3 colors_0, uvec2 sprite_idx_0, uint
     ColorPair_0 main_cursor_1;
     main_cursor_1.bg_0 = main_cursor_bg_lin_0.xyz;
     main_cursor_1.fg_0 = main_cursor_fg_lin_0.xyz;
-    ColorPair_0 cursor_1 = if_one_then_pair_0(has_main_cursor_0, main_cursor_1, resolve_extra_cursor_colors_0(bg_5, foreground_1, main_cursor_1));
+    ColorPair_0 cursor_1 = if_one_then_pair_0(has_main_cursor_0, main_cursor_1, resolve_extra_cursor_colors_0(bg_5, if_one_then_0(vec3(float(((sprite_idx_0[1]) >> 7) & 1U)), mix(bg_5, foreground_1, vec3(dim_opacity_0)), foreground_1), main_cursor_1));
+    uint extra_cursor_bg_type_0 = ((extra_cursor_bg_0) >> 24) & 255U;
+    float explicit_extra_reverse_video_0 = float(one_if_equal_zero_otherwise_1(extra_cursor_bg_type_0, 1U));
+    float inherited_reverse_video_0 = float(main_cursor_is_special_0) * float(one_if_equal_zero_otherwise_1(extra_cursor_bg_type_0, 0U)) * float(one_if_equal_zero_otherwise_1(((extra_cursor_fg_0) >> 24) & 255U, 0U));
     CellData_0 cell_data_1;
     cell_data_1.has_cursor_0 = has_cursor_1;
     cell_data_1.has_block_cursor_0 = is_block_cursor_0;
+    cell_data_1.reverse_video_cursor_0 = float_x24init_0(if_one_then_1(has_main_cursor_0, float(main_cursor_is_special_0), max(explicit_extra_reverse_video_0, inherited_reverse_video_0)));
     cell_data_1.pos_0 = cell_pos_map_0[vertex_id_0];
     cell_data_1.cursor_fg_sprite_idx_0 = cursor_shape_map_0[int(final_cursor_shape_0)];
     cell_data_1.cursor_0 = cursor_1;
@@ -481,7 +488,7 @@ void main()
     vec3 _S13 = to_sprite_pos_0(bo_1.cell_data_0.pos_0, (sprite_idx_4[0]) & 2147483647U);
     vo_0.sprite_pos_0 = _S13;
     vo_0.colored_sprite_0 = float(((sprite_idx_4[0]) & 2147483648U) >> 31U);
-    vo_0.effective_text_alpha_0 = float_x24init_0(inactive_text_alpha_0 * if_one_then_1(float(((bo_1.text_attrs_0) >> 7) & 1U), dim_opacity_0, 1.0) * if_one_then_1(float(((bo_1.text_attrs_0) >> 8) & 1U), blink_opacity_0, 1.0));
+    vo_0.effective_text_alpha_0 = float_x24init_0(inactive_text_alpha_0 * if_one_then_1(float(((bo_1.text_attrs_0) >> 7) & 1U), mix(dim_opacity_0, 1.0, bo_1.cell_data_0.has_block_cursor_0 * bo_1.cell_data_0.reverse_video_cursor_0 * cursor_opacity_0), 1.0) * if_one_then_1(float(((bo_1.text_attrs_0) >> 8) & 1U), blink_opacity_0, 1.0));
     float in_url_1 = float((is_selected_1 >> 1) & 1U);
     vec3 _S14 = if_one_then_0(vec3(in_url_1), url_color_lin_0.xyz, to_color_0(colors_1[2], bo_1.fg_as_uint_0));
     vo_0.decoration_fg_0 = _S14;
@@ -494,31 +501,58 @@ void main()
     vo_0.strike_pos_0 = _S16;
     vec3 _S17 = to_sprite_pos_0(bo_1.cell_data_0.pos_0, decs_0[1]);
     vo_0.underline_pos_0 = _S17;
-    uint _S18 = to_underline_exclusion_pos_0(sprite_idx_4);
-    vo_0.underline_exclusion_pos_0 = _S18;
     vo_0.cursor_color_premult_0 = vec4(bo_1.cell_data_0.cursor_0.bg_0 * cursor_opacity_0, cursor_opacity_0);
     vec3 final_cursor_text_color_0 = mix(foreground_2, bo_1.cell_data_0.cursor_0.fg_0, vec3(cursor_opacity_0));
-    vec3 _S19 = vec3(bo_1.cell_data_0.has_block_cursor_0);
-    vec3 _S20 = if_one_then_0(_S19, final_cursor_text_color_0, foreground_2);
-    vo_0.decoration_fg_0 = if_one_then_0(_S19, final_cursor_text_color_0, _S15);
-    vec3 _S21 = to_sprite_pos_0(bo_1.cell_data_0.pos_0, bo_1.cell_data_0.cursor_fg_sprite_idx_0 * uint(bo_1.cell_data_0.has_cursor_0));
-    vo_0.cursor_pos_0 = _S21;
+    vec3 _S18 = vec3(bo_1.cell_data_0.has_block_cursor_0);
+    vec3 _S19 = if_one_then_0(_S18, final_cursor_text_color_0, foreground_2);
+    vo_0.decoration_fg_0 = if_one_then_0(_S18, final_cursor_text_color_0, _S15);
+    uint cursor_sprite_0 = bo_1.cell_data_0.cursor_fg_sprite_idx_0 * uint(bo_1.cell_data_0.has_cursor_0);
+    vec3 _S20 = to_sprite_pos_0(bo_1.cell_data_0.pos_0, cursor_sprite_0);
+    vo_0.cursor_pos_0 = _S20;
+    bool _S21;
+    if(((sprite_idx_4[0]) & 2147483647U) == 0U)
+    {
+        _S21 = (decs_0[0]) == 0U;
+    }
+    else
+    {
+        _S21 = false;
+    }
+    if(_S21)
+    {
+        _S21 = (decs_0[1]) == 0U;
+    }
+    else
+    {
+        _S21 = false;
+    }
+    if(_S21)
+    {
+        _S21 = cursor_sprite_0 == 0U;
+    }
+    else
+    {
+        _S21 = false;
+    }
+    uint skip_text_0 = uint(_S21);
+    uint _S22 = to_underline_exclusion_pos_0(sprite_idx_4);
+    vo_0.underline_exclusion_pos_0 = _S22 | (skip_text_0 * 2147483648U);
     vo_0.background_0 = bo_1.background_rgb_0;
     vo_0.effective_background_premul_0 = vec4_premul_0(bo_1.background_rgb_0, bo_1.bg_alpha_0) * step(0.5, float((draw_bg_bitfield_0) & uint(2.0 * (1.0 - bo_1.cell_has_default_bg_0) + bo_1.cell_has_default_bg_0)));
-    vo_0.cell_foreground_0 = _S20;
-    VertexOutput_0 _S22 = vo_0;
+    vo_0.cell_foreground_0 = _S19;
+    VertexOutput_0 _S23 = vo_0;
     gl_Position = vo_0.position_1;
-    vo_background_0 = _S22.background_0;
-    vo_effective_background_premul_0 = _S22.effective_background_premul_0;
-    vo_effective_text_alpha_0 = _S22.effective_text_alpha_0;
-    vo_sprite_pos_0 = _S22.sprite_pos_0;
-    vo_underline_pos_0 = _S22.underline_pos_0;
-    vo_cursor_pos_0 = _S22.cursor_pos_0;
-    vo_strike_pos_0 = _S22.strike_pos_0;
-    vo_underline_exclusion_pos_0 = _S22.underline_exclusion_pos_0;
-    vo_cell_foreground_0 = _S22.cell_foreground_0;
-    vo_cursor_color_premult_0 = _S22.cursor_color_premult_0;
-    vo_decoration_fg_0 = _S22.decoration_fg_0;
-    vo_colored_sprite_0 = _S22.colored_sprite_0;
+    vo_background_0 = _S23.background_0;
+    vo_effective_background_premul_0 = _S23.effective_background_premul_0;
+    vo_effective_text_alpha_0 = _S23.effective_text_alpha_0;
+    vo_sprite_pos_0 = _S23.sprite_pos_0;
+    vo_underline_pos_0 = _S23.underline_pos_0;
+    vo_cursor_pos_0 = _S23.cursor_pos_0;
+    vo_strike_pos_0 = _S23.strike_pos_0;
+    vo_underline_exclusion_pos_0 = _S23.underline_exclusion_pos_0;
+    vo_cell_foreground_0 = _S23.cell_foreground_0;
+    vo_cursor_color_premult_0 = _S23.cursor_color_premult_0;
+    vo_decoration_fg_0 = _S23.decoration_fg_0;
+    vo_colored_sprite_0 = _S23.colored_sprite_0;
     return;
 }
